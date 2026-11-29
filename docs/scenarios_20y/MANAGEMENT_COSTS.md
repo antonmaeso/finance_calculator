@@ -45,3 +45,16 @@ Sources:
 - https://www.clangordon.co.uk/landlord-costs/
 - https://certwatch.co.uk/checklist/scotland
 - https://www.edinburghchamber.co.uk/landlord-registration-in-scotland-what-edinburgh-landlords-need-to-know-in-2026/
+
+## Update: the Leith flat is ~5 years old and low-maintenance
+Re-run of plan B, with the agent for year 1 then self-managing and a 90/10 ownership split:
+- maintenance 4% of rent instead of 8%
+- set-up £2,500 instead of £7,300 (likely EPC B, so no upgrade work)
+
+| Costs | Break-even £1,200 / £1,250 / £1,300 | Keep − Sell @£1,250 after 10 / 15 / 20 yrs | Salary top-up per month, yr 1 / 2 / 5 |
+|---|---|---|---|
+| Previous (8%, £7.3k set-up, £1,300/yr fixed) | 12.8 / 11.2 / 9.9 yrs | −£4.6k / +£16.7k / +£36.5k | £582 / £448 / £397 |
+| **New-build (4%, £2.5k set-up)** | **9.2 / 8.0 / 7.0 yrs** | **+£8.1k / +£34.0k / +£58.5k** | **£545 / £410 / £357** |
+| New-build, factor £600/yr higher (£1,900/yr fixed) | 10.8 / 9.3 / 8.1 yrs | +£2.6k / +£25.5k / +£47.2k | £584 / £449 / £395 |
+
+Input: `inputs/g1_newbuild_agent_yr1_then_self.json`.
