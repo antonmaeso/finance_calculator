@@ -67,3 +67,4 @@ Scenario overviews:
 - 58 Leys Park Road, Dunfermline (£230k): [DUNFERMLINE_230K.md](DUNFERMLINE_230K.md)
 - Mortgage adviser's plan (release £75k BTL, £23k deposit): [ADVISER_PLAN.md](ADVISER_PLAN.md)
 - Letting agent vs self-managing: [MANAGEMENT_COSTS.md](MANAGEMENT_COSTS.md)
+- How to self-manage the let: [SELF_MANAGING_GUIDE.md](SELF_MANAGING_GUIDE.md)
