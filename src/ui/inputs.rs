@@ -66,6 +66,11 @@ pub fn inputs_panel(ui: &mut Ui, i: &mut Inputs) {
         pct_input(ui, "rate after fix", &mut n.revert_rate_pct, 0.0, 10.0, "What you expect to remortgage at");
         years_input(ui, "term", &mut n.term_years, 40.0, "");
         money_input(ui, "overpay / month", &mut n.overpayment_monthly, 3_000.0, "Extra capital paid each month");
+        money_input(ui, "one-off overpayment", &mut n.lump_sum, 100_000.0,
+            "A lump sum paid off the mortgage once. Most fixed deals allow 10% of the balance a year without a charge.");
+        if n.lump_sum > 0.0 {
+            years_input(ui, "paid after", &mut n.lump_sum_after_years, 10.0, "When the lump sum is paid, in years after completion");
+        }
     });
 
     CollapsingHeader::new(RichText::new("💰 Deposits & cash").strong()).default_open(true).show(ui, |ui| {
@@ -114,6 +119,8 @@ pub fn inputs_panel(ui: &mut Ui, i: &mut Inputs) {
             if l.sale_after_years <= 3.0 {
                 ui.label(RichText::new("✔ within 36 months – ADS refunded").small().color(super::GOOD));
             }
+            ui.checkbox(&mut l.sale_repays_new_mortgage, "Use the proceeds to pay down the new mortgage")
+                .on_hover_text("Otherwise the money goes into savings. Paying off early during a fixed rate may carry a charge.");
         }
     });
 

@@ -58,6 +58,12 @@ pub struct NewHome {
     pub revert_rate_pct: f64,
     pub term_years: f64,
     pub overpayment_monthly: f64,
+    /// One-off extra capital payment on the new mortgage.
+    #[serde(default)]
+    pub lump_sum: f64,
+    /// When the one-off payment is made, in years after completion.
+    #[serde(default)]
+    pub lump_sum_after_years: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -90,6 +96,9 @@ pub struct Letting {
     /// Sell the first home at some point during the horizon.
     pub plan_sale: bool,
     pub sale_after_years: f64,
+    /// Use the net sale proceeds to pay down the new home's mortgage.
+    #[serde(default)]
+    pub sale_repays_new_mortgage: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -164,6 +173,8 @@ impl Default for Inputs {
                 revert_rate_pct: 4.5,
                 term_years: 30.0,
                 overpayment_monthly: 0.0,
+                lump_sum: 0.0,
+                lump_sum_after_years: 1.0,
             },
             letting: Letting {
                 remortgage_to_btl: true,
@@ -185,6 +196,7 @@ impl Default for Inputs {
                 setup_costs: 2_000.0,
                 plan_sale: false,
                 sale_after_years: 2.5,
+                sale_repays_new_mortgage: false,
             },
             savings: Savings {
                 cash: 60_000.0,

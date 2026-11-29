@@ -121,6 +121,17 @@ impl Loan {
         LoanMonth { interest, principal, payment, balance: self.balance }
     }
 
+    /// Pay off extra capital now. Returns the amount actually applied. The
+    /// contractual payment stays the same, so the loan ends sooner.
+    pub fn overpay(&mut self, amount: f64) -> f64 {
+        let paid = amount.clamp(0.0, self.balance);
+        self.balance -= paid;
+        if self.balance < 0.005 {
+            self.balance = 0.0;
+        }
+        paid
+    }
+
     /// Repay what is left (used when a property is sold).
     pub fn settle(&mut self) -> f64 {
         let b = self.balance;

@@ -361,9 +361,15 @@ pub fn simulate(inputs: &Inputs, strategy: Strategy) -> ScenarioResult {
     let mut monthly_rent = l.monthly_rent;
     let mut budget = s.monthly_budget;
     let mut last_profits = vec![0.0; owners];
+    let lump_month = (n.lump_sum_after_years * 12.0).round().max(0.0) as u32;
 
     for m in 0..months {
         let year = m / 12;
+
+        // --- One-off overpayment on the new mortgage ---
+        if n.lump_sum > 0.0 && m == lump_month {
+            cash -= new_loan.overpay(n.lump_sum);
+        }
 
         // --- Planned sale of the first home ---
         if first_owned && sale_month == Some(m) {
@@ -371,12 +377,16 @@ pub fn simulate(inputs: &Inputs, strategy: Strategy) -> ScenarioResult {
             let costs = inputs.selling_costs(price);
             let debt = first_loan.as_mut().map_or(0.0, |l| l.settle());
             let cgt = first_home_cgt(inputs, price, m as f64 / 12.0, &last_profits);
-            cash += price - costs - debt - cgt;
+            let mut proceeds = price - costs - debt - cgt;
             yp.cgt += cgt;
             cum_tax += cgt;
             if m <= t.ads_refund_window_months {
-                cash += up.ads;
+                proceeds += up.ads;
                 yp.ads_refund += up.ads;
+            }
+            cash += proceeds;
+            if l.sale_repays_new_mortgage {
+                cash -= new_loan.overpay(proceeds);
             }
             first_owned = false;
             first_loan = None;
@@ -579,6 +589,38 @@ mod tests {
         let refund: f64 = r.years.iter().map(|y| y.ads_refund).sum();
         assert!((refund - r.upfront.ads).abs() < 1.0);
         assert!(r.years.last().unwrap().first_value == 0.0);
+    }
+
+    #[test]
+    fn lump_sum_reduces_new_mortgage_by_that_amount() {
+        let mut i = Inputs::default();
+        let base = simulate(&i, Strategy::KeepAndLet);
+        i.new_home.lump_sum = 20_000.0;
+        i.new_home.lump_sum_after_years = 1.0;
+        let r = simulate(&i, Strategy::KeepAndLet);
+        // Paid at the start of year 2, so the year-1 balance is unchanged.
+        assert!((r.years[1].new_debt - base.years[1].new_debt).abs() < 1e-6);
+        let drop = base.years[2].new_debt - r.years[2].new_debt;
+        assert!(drop > 20_000.0 && drop < 21_000.0, "drop {drop}");
+        assert!(r.total_interest() < base.total_interest());
+    }
+
+    #[test]
+    fn sale_proceeds_can_repay_new_mortgage() {
+        let mut i = Inputs::default();
+        i.letting.plan_sale = true;
+        i.letting.sale_after_years = 4.0;
+        let kept = simulate(&i, Strategy::KeepAndLet);
+        i.letting.sale_repays_new_mortgage = true;
+        let repaid = simulate(&i, Strategy::KeepAndLet);
+        // Sold at the start of year 5: no difference before, debt swapped for cash after.
+        assert_eq!(kept.years[4], repaid.years[4]);
+        let (a, b) = (&kept.years[5], &repaid.years[5]);
+        assert!(b.new_debt < a.new_debt - 50_000.0);
+        let swapped = (a.new_debt - b.new_debt) - (a.cash - b.cash);
+        assert!(swapped.abs() < 0.05 * (a.new_debt - b.new_debt), "swapped {swapped}");
+        // Mortgage costs more than savings earn, so repaying leaves you better off.
+        assert!(repaid.final_net_worth(true) > kept.final_net_worth(true));
     }
 
     #[test]
