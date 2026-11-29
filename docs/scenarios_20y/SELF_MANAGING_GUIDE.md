@@ -110,3 +110,20 @@ Mortgage interest is **not** deducted. Instead you get a **20% tax credit** on i
 - **ADS refund** (only if you sell the flat within 36 months): claim from Revenue Scotland, generally within 12 months of selling the flat.
 - **CGT when you eventually sell the flat**: report and pay through HMRC's **UK property CGT service within 60 days** of completion. The years you lived there and the final 9 months are exempt. Each owner pays on their share.
 - **Making Tax Digital**: quarterly digital updates only once gross rent per person exceeds £20k (from April 2028). The partner's ~£13.5k is under it.
+
+## Using AI to help self-manage
+**Good uses (you check and send):**
+- **Adverts and listings**: from your photos and notes, including the EPC band and landlord registration number.
+- **Tenant messages**: welcome pack, rent reminders, 48-hour inspection notices, repair updates, end-of-tenancy instructions.
+- **Repair triage**: describe the problem or send a photo. Get likely causes, urgency and a clear brief for the tradesperson. Real emergencies (gas smell, flooding, no heat) go to a professional straight away.
+- **Bookkeeping**: categorise bank exports into allowable expenses, flag improvement vs repair, and total the figures for the property pages of the tax return.
+- **Compliance calendar**: gas (yearly), EICR (5 yrs), legionella (2 yrs), registration (3 yrs), insurance, the 30-working-day deposit deadline, the 31 Jan tax deadline.
+- **Inventory and deposits**: compare check-in vs check-out photos and draft an itemised, evidenced deposit claim.
+- **Rent reviews**: summarise comparable listings and check the increase against any rent-control cap.
+- **First-pass legal questions**: then confirm with mygov.scot, the SAL helpline or a solicitor. The law is changing under the Housing (Scotland) Act 2025.
+- **Re-running this calculator** each year with actual rent and costs.
+
+**Don't hand to AI:**
+- **Final tenant choice**: apply the same written criteria to everyone; AI can summarise, you decide.
+- **Legal notices**: use the official prescribed forms (Notice to Leave, rent increase notice, the model tenancy) unedited.
+- **Tenants' personal data**: don't paste IDs, bank details or references into general chat tools. You're a data controller under UK GDPR; check whether you owe the ICO data-protection fee (~£50/yr).
