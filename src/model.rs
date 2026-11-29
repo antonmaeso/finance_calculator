@@ -87,6 +87,15 @@ pub struct Letting {
     pub rent_growth_pct: f64,
     pub void_weeks_per_year: f64,
     pub letting_agent_pct: f64,
+    /// Stop using the letting agent and manage the let yourself.
+    #[serde(default)]
+    pub self_manage: bool,
+    /// When you take over from the agent, in years after completion.
+    #[serde(default)]
+    pub self_manage_after_years: f64,
+    /// What self-managing still costs as % of rent (tenant-find services, software…).
+    #[serde(default)]
+    pub self_manage_pct: f64,
     pub maintenance_pct_of_rent: f64,
     /// Landlord insurance, gas/electrical safety, EPC, landlord registration, etc.
     pub fixed_costs_annual: f64,
@@ -191,6 +200,9 @@ impl Default for Inputs {
                 rent_growth_pct: 3.0,
                 void_weeks_per_year: 2.0,
                 letting_agent_pct: 10.0,
+                self_manage: false,
+                self_manage_after_years: 1.0,
+                self_manage_pct: 0.0,
                 maintenance_pct_of_rent: 8.0,
                 fixed_costs_annual: 900.0,
                 setup_costs: 2_000.0,
@@ -213,6 +225,17 @@ impl Default for Inputs {
             horizon_years: 15,
             liquidate_at_end: true,
             tax: TaxRules::default(),
+        }
+    }
+}
+
+impl Letting {
+    /// Management fee in percent of rent for a given month after completion.
+    pub fn agent_pct_for_month(&self, month: u32) -> f64 {
+        if self.self_manage && month as f64 >= self.self_manage_after_years * 12.0 {
+            self.self_manage_pct
+        } else {
+            self.letting_agent_pct
         }
     }
 }

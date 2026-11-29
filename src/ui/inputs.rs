@@ -108,7 +108,12 @@ pub fn inputs_panel(ui: &mut Ui, i: &mut Inputs) {
         money_input(ui, "rent / month", &mut l.monthly_rent, 4_000.0, "");
         pct_input(ui, "rent growth / yr", &mut l.rent_growth_pct, -2.0, 8.0, "Note: Scottish rent control areas may cap increases");
         ui.add(egui::Slider::new(&mut l.void_weeks_per_year, 0.0..=12.0).text("void weeks / yr").step_by(0.5));
-        pct_input(ui, "letting agent", &mut l.letting_agent_pct, 0.0, 20.0, "Full management typically 10–15% incl. VAT");
+        pct_input(ui, "letting agent", &mut l.letting_agent_pct, 0.0, 25.0, "Edinburgh full management is typically 10–15% + VAT, i.e. 12–18% of rent");
+        ui.checkbox(&mut l.self_manage, "Manage it ourselves later");
+        if l.self_manage {
+            years_input(ui, "from", &mut l.self_manage_after_years, i.horizon_years as f64, "When you take over from the agent, in years after completion");
+            pct_input(ui, "self-managing costs", &mut l.self_manage_pct, 0.0, 10.0, "Tenant-find services, referencing, software, as % of rent");
+        }
         pct_input(ui, "maintenance", &mut l.maintenance_pct_of_rent, 0.0, 25.0, "Repairs as % of rent");
         money_input(ui, "fixed costs / yr", &mut l.fixed_costs_annual, 5_000.0, "Landlord insurance, gas & electrical safety, EPC, landlord registration, deposit scheme");
         money_input(ui, "setup costs", &mut l.setup_costs, 20_000.0, "One-off: repairs, compliance work, furnishing before first tenant");

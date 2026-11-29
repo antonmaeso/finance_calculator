@@ -411,7 +411,7 @@ pub fn simulate(inputs: &Inputs, strategy: Strategy) -> ScenarioResult {
                 flow -= bm.payment;
             }
             let rent = monthly_rent * occupancy;
-            let costs = rent * (l.letting_agent_pct + l.maintenance_pct_of_rent) / 100.0 + l.fixed_costs_annual / 12.0;
+            let costs = rent * (l.agent_pct_for_month(m) + l.maintenance_pct_of_rent) / 100.0 + l.fixed_costs_annual / 12.0;
             year_rent += rent;
             year_costs += costs;
             yp.rent_received += rent;
@@ -621,6 +621,22 @@ mod tests {
         assert!(swapped.abs() < 0.05 * (a.new_debt - b.new_debt), "swapped {swapped}");
         // Mortgage costs more than savings earn, so repaying leaves you better off.
         assert!(repaid.final_net_worth(true) > kept.final_net_worth(true));
+    }
+
+    #[test]
+    fn self_managing_drops_agent_fee_from_the_switch_year() {
+        let mut i = Inputs::default();
+        i.letting.letting_agent_pct = 12.0;
+        let agent = simulate(&i, Strategy::KeepAndLet);
+        i.letting.self_manage = true;
+        i.letting.self_manage_after_years = 1.0;
+        i.letting.self_manage_pct = 2.0;
+        let own = simulate(&i, Strategy::KeepAndLet);
+        assert_eq!(agent.years[1].letting_costs, own.years[1].letting_costs);
+        let saved = agent.years[2].letting_costs - own.years[2].letting_costs;
+        let expected = agent.years[2].rent_received * 0.10;
+        assert!((saved - expected).abs() < 1.0, "saved {saved} expected {expected}");
+        assert!(own.final_net_worth(true) > agent.final_net_worth(true));
     }
 
     #[test]
