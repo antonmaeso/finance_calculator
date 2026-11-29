@@ -65,3 +65,4 @@ Scenario overviews:
 - Rent valuation sweep £1,200–£1,400: [RENT_VALUATION.md](RENT_VALUATION.md)
 - New property plan (£15k deposit, £20k overpayment, let £1,200–£1,300): [NEW_PROPERTY.md](NEW_PROPERTY.md)
 - 58 Leys Park Road, Dunfermline (£230k): [DUNFERMLINE_230K.md](DUNFERMLINE_230K.md)
+- Mortgage adviser's plan (release £75k BTL, £23k deposit): [ADVISER_PLAN.md](ADVISER_PLAN.md)
