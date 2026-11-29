@@ -15,7 +15,7 @@
 | LBTT / ADS / fees / letting set-up | −£30,600 | −£30,600 |
 | Deposit | −£23,000 (90% LTV, ~5.3%) | **−£52,400 (77% LTV, ~5.0%)** |
 | Cash left | £39,400 | £10,000 (your buffer) |
-| Net monthly housing cost, year 1 | ≈ £560 | ≈ £516 |
+| Net monthly housing cost, year 1 | ≈ £712 | ≈ £516 |
 
 Both are fully funded, and the £20k overpayment after a year is affordable in both.
 
