@@ -39,7 +39,7 @@ Keep − Sell, measured in the year you sell the flat. Assumes the £25.6k short
 | 18 yrs | −£13.3k | −£3.8k | +£5.6k |
 | 20 yrs | −£8.5k | **+£2.1k** | +£12.7k |
 | 25 yrs | +£8.7k | +£23.2k | +£37.7k |
-| **Break-even** | **≈ 24 yrs** | **≈ 19½ yrs** | **≈ 16½ yrs** |
+| **Break-even** | **≈ 23 yrs** | **≈ 19½ yrs** | **≈ 16½ yrs** |
 
 **New mortgage at 5.3%**
 
