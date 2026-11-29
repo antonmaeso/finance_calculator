@@ -72,3 +72,32 @@ Break-even is roughly 20–25 years.
 | ![](dunfermline/d3_release40k_keep_20y.png) | ![](dunfermline/d4_funded_let_3y_then_sell.png) |
 | Funded, keep 20 yrs at 5.3% | Mortgages (funded, 6.5%) |
 | ![](dunfermline/d5_funded_keep_20y_rate53.png) | ![](dunfermline/d2_mortgages.png) |
+
+## What deposit brings break-even down to 10 years?
+These are the deposits at which Keep − Sell = £0 if the flat is sold after 10 years. Both options start with the same cash. Completion day needs **deposit + £30.6k** (LBTT, ADS, fees, set-up), plus your £10k buffer.
+
+| New-mortgage rate | £1,200 | £1,250 | £1,300 |
+|---|---:|---:|---:|
+| Flat 6.5% whatever the deposit | £120k | £104k | £88k |
+| Flat 5.3% | £87k | £65k | £43k |
+| **Rate falls with LTV** (93%+ 6.5%, ≤90% 5.3%, ≤85% 5.0%, ≤75% 4.8%, ≤60% 4.6%) | **£65k** | **£51k** | **£35k** |
+
+Rent £1,250 with LTV-based rates — Keep − Sell at 10 years by deposit:
+
+| Deposit | LTV | Rate | Keep − Sell @10y |
+|---:|---:|---:|---:|
+| £15k | 93% | 6.5% | −£26.0k |
+| £23k | 90% | 5.3% | −£9.0k |
+| £35k | 85% | 5.0% | −£3.0k |
+| £46k | 80% | 5.0% | −£0.9k |
+| **£51k** | **78%** | **5.0%** | **£0** |
+| £60k | 74% | 4.8% | +£3.8k |
+| £100k | 57% | 4.6% | +£12.5k |
+
+The biggest single step is going from £15k to **£23k (10%)**. That gets you out of the 95%-LTV rate band, cuts the 10-year gap from −£26k to −£9k, and brings break-even down to about **12 years at £1,300 and 15 years at £1,200–£1,250**.
+
+The deposit has to be **cash**. Funding it by releasing equity from the flat works much less well: break-even at 10 years needs about a £95k deposit at £1,250, £58k at £1,300, and never happens at £1,200.
+
+| £51k deposit, break-even at 10 yrs | £23k (10%) deposit at 10 yrs |
+|---|---|
+| ![](dunfermline/d6_deposit51k_10y.png) | ![](dunfermline/d7_deposit23k_10y.png) |
