@@ -71,3 +71,42 @@ Not legal advice. Check the current rules at mygov.scot and with the Scottish As
 | Tenant-find when tenants change (averaged) | ~£250 |
 | Repairs and maintenance (~8% of rent) | ~£1,150 |
 | **Total** | **≈ £2,700** (+ your time: about 1–2 hrs/month, more when tenants change) |
+
+## Paying the tax on the rent
+**Who:** each owner pays on their own share through **Self Assessment** (90/10 if valid; see Form 17 above). Rent is taxed at Scottish income tax rates on top of your salaries.
+
+**What's taxed:** rent minus allowable expenses. Allowable:
+- agent fees, repairs (not improvements) and maintenance
+- landlord insurance, gas, EICR and legionella checks, factor and common repairs
+- landlord registration, SAL, accountant and software
+- council tax and utilities during voids, mileage to the flat (45p/mile)
+- like-for-like replacement of furniture and appliances
+
+Mortgage interest is **not** deducted. Instead you get a **20% tax credit** on it (Section 24). Repairs before the first let count as incurred on day one. A loss carries forward.
+
+**Rough bill** (year 2 of the recommended plan: £1,250 rent, £75k BTL at 5.4%, self-managed):
+
+| | Partner (90%) | You (10%) |
+|---|---:|---:|
+| Profit share | ~£10,800 | ~£1,200 |
+| Tax band hit | 20–21% | 42% |
+| Less 20% credit on interest | −£729 | −£81 |
+| **Tax per year** | **≈ £1,450 (≈ £121/mo)** | **≈ £425 (≈ £35/mo)** |
+
+**Steps and dates** (UK tax year 6 April – 5 April):
+1. Each owner registers for Self Assessment on GOV.UK ("register if you're not self-employed") **by 5 October** after the tax year the rent starts in. The UTR arrives by post. Set up an HMRC online account (Government Gateway).
+2. Keep records all year: a spreadsheet or app plus receipts, from the flat's own bank account. Keep them for 5 years after the filing deadline.
+3. File the return online with the **property pages** by **31 January** after the tax year ends.
+4. Pay by **31 January**, using one of:
+   - **through your PAYE tax code**: if the bill is under £3,000 and you file online **by 30 December**, HMRC collects it monthly from next year's salary. This suits both of you.
+   - online or bank transfer using your UTR as the reference, or a Direct Debit
+   - a **Budget Payment Plan**: monthly payments ahead of the bill.
+5. **Payments on account**: once a bill is over £1,000 (likely for the partner), HMRC also asks for advance payments on 31 Jan and 31 Jul, each 50% of last year's bill. The **first January can be ~150%** of a year's tax, so set aside ~£150/mo from the rent from day one.
+
+**Example:** tenancy starts Feb 2027 → tax year 2026/27 → register by 5 Oct 2027 → file and pay by 31 Jan 2028.
+
+**Other taxes in this plan**
+- **LBTT + ADS (£20,100)**: your solicitor pays it to Revenue Scotland at completion from the funds you send them.
+- **ADS refund** (only if you sell the flat within 36 months): claim from Revenue Scotland, generally within 12 months of selling the flat.
+- **CGT when you eventually sell the flat**: report and pay through HMRC's **UK property CGT service within 60 days** of completion. The years you lived there and the final 9 months are exempt. Each owner pays on their share.
+- **Making Tax Digital**: quarterly digital updates only once gross rent per person exceeds £20k (from April 2028). The partner's ~£13.5k is under it.
