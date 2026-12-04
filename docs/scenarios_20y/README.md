@@ -68,3 +68,4 @@ Scenario overviews:
 - Mortgage adviser's plan (release £75k BTL, £23k deposit): [ADVISER_PLAN.md](ADVISER_PLAN.md)
 - Letting agent vs self-managing: [MANAGEMENT_COSTS.md](MANAGEMENT_COSTS.md)
 - How to self-manage the let: [SELF_MANAGING_GUIDE.md](SELF_MANAGING_GUIDE.md)
+- Dunfermline property at £220k (current plan): [DUNFERMLINE_220K.md](DUNFERMLINE_220K.md)
